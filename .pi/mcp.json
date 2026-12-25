@@ -1,0 +1,32 @@
+{
+  "$schema": "https://pi.dev/schemas/mcp.schema.json",
+  "mcpServers": {
+    "lark": {
+      "command": "~/.local/mcp/node_modules/.bin/lark-mcp",
+      "args": [
+        "mcp",
+        "-t",
+        "preset.doc.default,preset.base.default,preset.calendar.default",
+        "-l",
+        "zh",
+        "--token-mode",
+        "tenant_access_token"
+      ],
+      "env": {
+        "APP_ID": "${FEISHU_APP_ID}",
+        "APP_SECRET": "${FEISHU_APP_SECRET}"
+      },
+      "description": "飞书官方 MCP：创建/读写飞书云文档(docx)、多维表格(Bitable)记录、日历日程"
+    },
+    "playwright": {
+      "command": "~/.local/mcp/node_modules/.bin/playwright-mcp",
+      "args": ["--headless", "--isolated", "--browser", "chromium"],
+      "description": "无头浏览器：打开动态网页、点击、抓取正文与截图"
+    },
+    "openalex": {
+      "command": "~/.local/mcp/node_modules/.bin/openalex-mcp",
+      "args": [],
+      "description": "OpenAlex 学术图谱：按标题/作者查论文的发表 Venue、年份、引用数、作者机构/实验室"
+    }
+  }
+}

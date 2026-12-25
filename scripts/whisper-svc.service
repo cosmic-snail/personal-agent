@@ -1,0 +1,19 @@
+[Unit]
+Description=Faster-Whisper GPU Transcription Service (RTX 2080 Ti)
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/projects/personalAgent/services/whisper
+ExecStart=%h/.local/bin/uv run uvicorn server:app --host 127.0.0.1 --port 8765
+Restart=always
+RestartSec=5
+Environment="PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin"
+Environment="LD_LIBRARY_PATH=%h/projects/personalAgent/services/whisper/.venv/lib/python3.11/site-packages/nvidia/cublas/lib:%h/projects/personalAgent/services/whisper/.venv/lib/python3.11/site-packages/nvidia/cudnn/lib"
+Environment="HF_ENDPOINT=https://hf-mirror.com"
+Environment="WHISPER_MODEL=large-v3-turbo"
+Environment="WHISPER_DEVICE=cuda"
+Environment="WHISPER_COMPUTE_TYPE=float16"
+
+[Install]
+WantedBy=default.target

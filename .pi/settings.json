@@ -1,0 +1,8 @@
+{
+  "defaultTools": ["+codemode", "+tool_search"],
+  "compaction": {
+    "enabled": true,
+    "reserveTokens": 16384,
+    "keepRecentTokens": 15000
+  }
+}

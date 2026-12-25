@@ -1,0 +1,15 @@
+[Unit]
+Description=ComfyUI Headless Video Engine (RTX 2080 Ti Wan2.2-TI2V-5B)
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/projects/ComfyUI
+ExecStart=%h/projects/ComfyUI/.venv/bin/python main.py --listen 127.0.0.1 --port 8188 --lowvram --disable-cuda-malloc --disable-auto-launch
+Restart=always
+RestartSec=5
+Environment="PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin"
+Environment="HF_ENDPOINT=https://hf-mirror.com"
+
+[Install]
+WantedBy=default.target

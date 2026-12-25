@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "defaultChatId": "",
+  "jobs": [
+    {
+      "id": "daily-intel",
+      "skill": "daily-intel",
+      "cron": "30 8 * * *",
+      "enabled": true,
+      "description": "每日科技情报降噪早报",
+      "mode": "script",
+      "command": ["node", ".agents/skills/daily-intel/scripts/run.mjs"],
+      "pushResult": true
+    },
+    {
+      "id": "rl-paper-watch",
+      "skill": "rl-paper-watch",
+      "cron": "0 9 * * *",
+      "enabled": true,
+      "description": "RL × 信用分配论文追踪（含顶会 Venue 与作者实验室背景）",
+      "mode": "script",
+      "command": ["node", ".agents/skills/rl-paper-watch/scripts/run.mjs"],
+      "pushResult": true
+    },
+    {
+      "id": "nightly-evolve",
+      "skill": "nightly-evolve",
+      "cron": "30 3 * * *",
+      "enabled": true,
+      "description": "夜间自进化复盘（仅基于 telemetry.db 真实纠偏/误判/报错，无变更静默 NO_CHANGE）",
+      "mode": "agent",
+      "pushResult": true,
+      "timeoutMs": 180000
+    }
+  ]
+}

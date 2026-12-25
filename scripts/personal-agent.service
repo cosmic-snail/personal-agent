@@ -1,0 +1,14 @@
+[Unit]
+Description=Personal Agent (Feishu + Pi Core + Hybrid Brain)
+After=network-online.target ollama.service
+
+[Service]
+Type=simple
+WorkingDirectory=%h/projects/personalAgent
+ExecStart=%h/.local/node/bin/node %h/projects/personalAgent/dist/index.js
+Restart=always
+RestartSec=5
+Environment="PATH=%h/.local/bin:%h/.local/node/bin:/usr/local/bin:/usr/bin:/bin"
+
+[Install]
+WantedBy=default.target
